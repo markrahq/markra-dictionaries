@@ -1,0 +1,74 @@
+{
+  "dictionaries": [
+    {
+      "language": "en",
+      "displayName": "English (United States)",
+      "dictionaryId": "en-US",
+      "packageName": "@cspell/dict-en_us",
+      "packageVersion": "4.4.35",
+      "sourcePath": "en_US.trie.gz",
+      "outputFile": "en_US-4.4.35.trie",
+      "license": "MIT"
+    },
+    {
+      "language": "fr",
+      "displayName": "French",
+      "dictionaryId": "fr-FR",
+      "packageName": "@cspell/dict-fr-fr",
+      "packageVersion": "2.3.2",
+      "sourcePath": "fr-fr.trie.gz",
+      "outputFile": "fr_FR-2.3.2.trie",
+      "license": "MIT"
+    },
+    {
+      "language": "de",
+      "displayName": "German",
+      "dictionaryId": "de-DE",
+      "packageName": "@cspell/dict-de-de",
+      "packageVersion": "4.1.2",
+      "sourcePath": "de_DE.trie.gz",
+      "outputFile": "de_DE-4.1.2.trie",
+      "license": "LGPL-3.0"
+    },
+    {
+      "language": "es",
+      "displayName": "Spanish",
+      "dictionaryId": "es-ES",
+      "packageName": "@cspell/dict-es-es",
+      "packageVersion": "3.0.8",
+      "sourcePath": "Spanish.trie.gz",
+      "outputFile": "es_ES-3.0.8.trie",
+      "license": "LGPL-3.0"
+    },
+    {
+      "language": "pt-BR",
+      "displayName": "Portuguese (Brazil)",
+      "dictionaryId": "pt-BR",
+      "packageName": "@cspell/dict-pt-br",
+      "packageVersion": "2.4.2",
+      "sourcePath": "pt_BR.trie.gz",
+      "outputFile": "pt_BR-2.4.2.trie",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "language": "it",
+      "displayName": "Italian",
+      "dictionaryId": "it-IT",
+      "packageName": "@cspell/dict-it-it",
+      "packageVersion": "3.1.6",
+      "sourcePath": "dict/it-it.trie",
+      "outputFile": "it_IT-3.1.6.trie",
+      "license": "GPL-3.0-or-later"
+    },
+    {
+      "language": "ru",
+      "displayName": "Russian",
+      "dictionaryId": "ru-RU",
+      "packageName": "@cspell/dict-ru_ru",
+      "packageVersion": "2.3.2",
+      "sourcePath": "ru_ru.trie.gz",
+      "outputFile": "ru_RU-2.3.2.trie",
+      "license": "GPL-3.0-or-later"
+    }
+  ]
+}

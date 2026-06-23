@@ -1,0 +1,70 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@cspell/dict-de-de':
+        specifier: 4.1.2
+        version: 4.1.2
+      '@cspell/dict-en_us':
+        specifier: 4.4.35
+        version: 4.4.35
+      '@cspell/dict-es-es':
+        specifier: 3.0.8
+        version: 3.0.8
+      '@cspell/dict-fr-fr':
+        specifier: 2.3.2
+        version: 2.3.2
+      '@cspell/dict-it-it':
+        specifier: 3.1.6
+        version: 3.1.6
+      '@cspell/dict-pt-br':
+        specifier: 2.4.2
+        version: 2.4.2
+      '@cspell/dict-ru_ru':
+        specifier: 2.3.2
+        version: 2.3.2
+
+packages:
+
+  '@cspell/dict-de-de@4.1.2':
+    resolution: {integrity: sha512-pRb5bIQc2pJU6bVEsSfhMkB+XXJauaXg3KS+KjO38HBHAe2vg611keKYSkry90Rbn2KVMOLAVjN0hN/qiy5X0A==}
+
+  '@cspell/dict-en_us@4.4.35':
+    resolution: {integrity: sha512-xWpxBCc/FzzMMo/A+0qwARVaIIhR0Ql8yhhv4rvsvg+GfQF+LG9yzg2GwTM5N2rjvzmM3nKuR9zxFZq2I6fJSg==}
+
+  '@cspell/dict-es-es@3.0.8':
+    resolution: {integrity: sha512-tj4zYKYWtAFc+JWtJo0DxLAve7I0UJM5+6we3hvLyzQlhGCBF41cTihPa/cbLHUkTD6PkrVGf1hgOKuSR9hkMQ==}
+
+  '@cspell/dict-fr-fr@2.3.2':
+    resolution: {integrity: sha512-cPNjlavSiMfH/bB/Zl5GEF+94s6C77mdvghvVsclco1Ly0VWN3EpH5L9EE3bDGLDpE7m9EnYfRs8TOfZugGrUg==}
+
+  '@cspell/dict-it-it@3.1.6':
+    resolution: {integrity: sha512-q0o4dTm2RrdczvzQ/ENS+FL9TgPTMxoTdlAMtBE9tZjjUOiYcDkBeHBrmsX1Aq7Wz2xdEiUce2oD9Dn268nDOg==}
+
+  '@cspell/dict-pt-br@2.4.2':
+    resolution: {integrity: sha512-kNhoNilURI4u8tOolguvKFntkzVA2EdSaoYIveHu6BVx1YAU/o7x6fJyIfSVHFYzGyCgXNXe18neIRPhnVoa5g==}
+
+  '@cspell/dict-ru_ru@2.3.2':
+    resolution: {integrity: sha512-wYGINTRjfKycUrXAASgnoBjiLlhn7EE7H5B5MMbTwhiLijfWOhyRiNajGpn0aY5H4UDWnfch3kGnQ1zr/wKzaw==}
+
+snapshots:
+
+  '@cspell/dict-de-de@4.1.2': {}
+
+  '@cspell/dict-en_us@4.4.35': {}
+
+  '@cspell/dict-es-es@3.0.8': {}
+
+  '@cspell/dict-fr-fr@2.3.2': {}
+
+  '@cspell/dict-it-it@3.1.6': {}
+
+  '@cspell/dict-pt-br@2.4.2': {}
+
+  '@cspell/dict-ru_ru@2.3.2': {}

@@ -1,0 +1,88 @@
+name: Release dictionaries
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: GitHub release tag to create or update.
+        required: true
+        default: dictionaries-v1
+      release_title:
+        description: GitHub release title.
+        required: true
+        default: Markra spellcheck dictionaries v1
+      prerelease:
+        description: Mark the release as a prerelease when creating it.
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish dictionaries
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.30.3 --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Test dictionary builder
+        run: pnpm test
+
+      - name: Build dictionary assets
+        run: pnpm build -- --release-tag "${{ inputs.release_tag }}"
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: markra-dictionaries-${{ inputs.release_tag }}
+          path: dist/
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ inputs.prerelease }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TITLE: ${{ inputs.release_title }}
+        run: |
+          set -euo pipefail
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release edit "$RELEASE_TAG" \
+              --title "$RELEASE_TITLE" \
+              --notes-file dist/release-notes.md
+          else
+            create_args=(
+              "$RELEASE_TAG"
+              --title "$RELEASE_TITLE"
+              --notes-file dist/release-notes.md
+            )
+
+            if [[ "$PRERELEASE" == "true" ]]; then
+              create_args+=(--prerelease)
+            fi
+
+            gh release create "${create_args[@]}"
+          fi
+
+          gh release upload "$RELEASE_TAG" \
+            dist/assets/* \
+            dist/markra-dictionaries.manifest.json \
+            dist/SHA256SUMS \
+            --clobber
