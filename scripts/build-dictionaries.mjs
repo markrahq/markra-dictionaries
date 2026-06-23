@@ -5,6 +5,10 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 
 const defaultRootDir = join(dirname(fileURLToPath(import.meta.url)), "..");
+const spellcheckDirName = "spellcheck";
+const spellcheckConfigFile = "manifest.json";
+const spellcheckReleaseManifestFile = "markra-spellcheck.manifest.json";
+const defaultReleaseTag = "spellcheck-v1";
 
 function readArg(name) {
   const flag = `--${name}`;
@@ -85,16 +89,17 @@ function formatTableRow(dictionary) {
 
 export async function buildDictionaries(options = {}) {
   const rootDir = options.rootDir ?? defaultRootDir;
-  const releaseTag = options.releaseTag ?? readArg("release-tag") ?? process.env.RELEASE_TAG ?? "dictionaries-v1";
+  const releaseTag = options.releaseTag ?? readArg("release-tag") ?? process.env.RELEASE_TAG ?? defaultReleaseTag;
   const repository = options.repository ?? process.env.GITHUB_REPOSITORY ?? "markrahq/markra-dictionaries";
   const log = options.log ?? console.log;
-  const distDir = join(rootDir, "dist");
+  const spellcheckDir = join(rootDir, spellcheckDirName);
+  const distDir = join(spellcheckDir, "dist");
   const assetsDir = join(distDir, "assets");
   const releaseBaseUrl = releaseBaseUrlFor(repository, releaseTag);
-  const config = readJson(join(rootDir, "dictionaries.json"));
+  const config = readJson(join(spellcheckDir, spellcheckConfigFile));
 
   if (!Array.isArray(config.dictionaries) || config.dictionaries.length === 0) {
-    throw new Error("dictionaries.json must contain at least one dictionary entry.");
+    throw new Error(`${spellcheckDirName}/${spellcheckConfigFile} must contain at least one dictionary entry.`);
   }
 
   rmSync(distDir, { force: true, recursive: true });
@@ -142,15 +147,15 @@ export async function buildDictionaries(options = {}) {
     "| --- | --- | --- | --- | --- | --- | ---: |",
     ...builtDictionaries.map((dictionary) => `| ${formatTableRow(dictionary)} |`),
     "",
-    "The `markra-dictionaries.manifest.json` asset contains the same URLs, versions, checksums, and sizes in machine-readable form.",
+    `The \`${spellcheckReleaseManifestFile}\` asset contains the same URLs, versions, checksums, and sizes in machine-readable form.`,
     ""
   ].join("\n");
   const checksums = builtDictionaries
     .map((dictionary) => `${dictionary.sha256}  assets/${dictionary.outputFile}`)
-    .concat([`${sha256(Buffer.from(manifestText))}  markra-dictionaries.manifest.json`])
+    .concat([`${sha256(Buffer.from(manifestText))}  ${spellcheckReleaseManifestFile}`])
     .join("\n");
 
-  writeFileSync(join(distDir, "markra-dictionaries.manifest.json"), manifestText);
+  writeFileSync(join(distDir, spellcheckReleaseManifestFile), manifestText);
   writeFileSync(join(distDir, "release-notes.md"), releaseNotes);
   writeFileSync(join(distDir, "SHA256SUMS"), `${checksums}\n`);
 

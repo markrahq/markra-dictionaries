@@ -13,8 +13,9 @@ async function createSyntheticDictionaryRoot(packageVersion = "1.0.0") {
   const trie = Buffer.from("#!/usr/bin/env cspell-trie reader\nTrieXv3\nbase=32\n# Data:\nabc\n", "utf8");
 
   await mkdir(packageDir, { recursive: true });
+  await mkdir(join(rootDir, "spellcheck"), { recursive: true });
   await writeFile(
-    join(rootDir, "dictionaries.json"),
+    join(rootDir, "spellcheck", "manifest.json"),
     `${JSON.stringify(
       {
         dictionaries: [
@@ -46,14 +47,16 @@ test("buildDictionaries writes trie assets, release notes, checksums, and a mani
   try {
     const result = await buildDictionaries({
       log: () => {},
-      releaseTag: "dictionaries-test",
+      releaseTag: "spellcheck-test",
       repository: "example/markra-dictionaries",
       rootDir
     });
-    const asset = await readFile(join(rootDir, "dist", "assets", "mock-1.0.0.trie"));
-    const manifest = JSON.parse(await readFile(join(rootDir, "dist", "markra-dictionaries.manifest.json"), "utf8"));
-    const releaseNotes = await readFile(join(rootDir, "dist", "release-notes.md"), "utf8");
-    const checksums = await readFile(join(rootDir, "dist", "SHA256SUMS"), "utf8");
+    const asset = await readFile(join(rootDir, "spellcheck", "dist", "assets", "mock-1.0.0.trie"));
+    const manifest = JSON.parse(
+      await readFile(join(rootDir, "spellcheck", "dist", "markra-spellcheck.manifest.json"), "utf8")
+    );
+    const releaseNotes = await readFile(join(rootDir, "spellcheck", "dist", "release-notes.md"), "utf8");
+    const checksums = await readFile(join(rootDir, "spellcheck", "dist", "SHA256SUMS"), "utf8");
     const trieSha = createHash("sha256").update(trie).digest("hex");
 
     assert.deepEqual(asset, trie);
@@ -62,7 +65,7 @@ test("buildDictionaries writes trie assets, release notes, checksums, and a mani
     assert.equal(manifest.dictionaries.mock.version, "1.0.0");
     assert.equal(
       manifest.dictionaries.mock.url,
-      "https://github.com/example/markra-dictionaries/releases/download/dictionaries-test/mock-1.0.0.trie"
+      "https://github.com/example/markra-dictionaries/releases/download/spellcheck-test/mock-1.0.0.trie"
     );
     assert.match(releaseNotes, /Mock Language/);
     assert.match(releaseNotes, /@example\/dict-mock@1\.0\.0/);
@@ -80,7 +83,7 @@ test("buildDictionaries rejects package version drift", async () => {
       () =>
         buildDictionaries({
           log: () => {},
-          releaseTag: "dictionaries-test",
+          releaseTag: "spellcheck-test",
           repository: "example/markra-dictionaries",
           rootDir
         }),

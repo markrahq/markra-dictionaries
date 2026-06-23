@@ -1,4 +1,4 @@
-name: Release dictionaries
+name: Release spellcheck dictionaries
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
       release_tag:
         description: GitHub release tag to create or update.
         required: true
-        default: dictionaries-v1
+        default: spellcheck-v1
       release_title:
         description: GitHub release title.
         required: true
@@ -22,7 +22,7 @@ permissions:
 
 jobs:
   release:
-    name: Build and publish dictionaries
+    name: Build and publish spellcheck dictionaries
     runs-on: ubuntu-latest
 
     steps:
@@ -51,8 +51,8 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: markra-dictionaries-${{ inputs.release_tag }}
-          path: dist/
+          name: markra-spellcheck-${{ inputs.release_tag }}
+          path: spellcheck/dist/
 
       - name: Create or update release
         env:
@@ -66,12 +66,12 @@ jobs:
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release edit "$RELEASE_TAG" \
               --title "$RELEASE_TITLE" \
-              --notes-file dist/release-notes.md
+              --notes-file spellcheck/dist/release-notes.md
           else
             create_args=(
               "$RELEASE_TAG"
               --title "$RELEASE_TITLE"
-              --notes-file dist/release-notes.md
+              --notes-file spellcheck/dist/release-notes.md
             )
 
             if [[ "$PRERELEASE" == "true" ]]; then
@@ -82,7 +82,7 @@ jobs:
           fi
 
           gh release upload "$RELEASE_TAG" \
-            dist/assets/* \
-            dist/markra-dictionaries.manifest.json \
-            dist/SHA256SUMS \
+            spellcheck/dist/assets/* \
+            spellcheck/dist/markra-spellcheck.manifest.json \
+            spellcheck/dist/SHA256SUMS \
             --clobber
