@@ -11,6 +11,16 @@
       "license": "MIT"
     },
     {
+      "language": "en-GB",
+      "displayName": "English (United Kingdom)",
+      "dictionaryId": "en-GB",
+      "packageName": "@cspell/dict-en-gb",
+      "packageVersion": "5.0.41",
+      "sourcePath": "en_GB.trie.gz",
+      "outputFile": "en_GB-5.0.41.trie",
+      "license": "LGPL-3.0"
+    },
+    {
       "language": "fr",
       "displayName": "French",
       "dictionaryId": "fr-FR",
