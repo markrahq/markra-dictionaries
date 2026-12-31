@@ -11,6 +11,9 @@ importers:
       '@cspell/dict-de-de':
         specifier: 4.1.2
         version: 4.1.2
+      '@cspell/dict-en-gb':
+        specifier: 5.0.41
+        version: 5.0.41
       '@cspell/dict-en_us':
         specifier: 4.4.35
         version: 4.4.35
@@ -35,6 +38,9 @@ packages:
   '@cspell/dict-de-de@4.1.2':
     resolution: {integrity: sha512-pRb5bIQc2pJU6bVEsSfhMkB+XXJauaXg3KS+KjO38HBHAe2vg611keKYSkry90Rbn2KVMOLAVjN0hN/qiy5X0A==}
 
+  '@cspell/dict-en-gb@5.0.41':
+    resolution: {integrity: sha512-8XDJgZfQAouIzPhzWl9Vm7U5KtJkMOsz1tjh4GZx1frQa92b1ilnX/Ezlwr9U9smDCHksjcTvK7Sr0Wnhnhw5Q==}
+
   '@cspell/dict-en_us@4.4.35':
     resolution: {integrity: sha512-xWpxBCc/FzzMMo/A+0qwARVaIIhR0Ql8yhhv4rvsvg+GfQF+LG9yzg2GwTM5N2rjvzmM3nKuR9zxFZq2I6fJSg==}
 
@@ -56,6 +62,8 @@ packages:
 snapshots:
 
   '@cspell/dict-de-de@4.1.2': {}
+
+  '@cspell/dict-en-gb@5.0.41': {}
 
   '@cspell/dict-en_us@4.4.35': {}
 
